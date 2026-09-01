@@ -170,7 +170,7 @@ export function Slate({ state, dispatch, tc, onImpact, onOpenTcSetter }: Props) 
 
   return (
     <>
-      {/* 타이틀 */}
+      {/* 타이틀 (피그마 SVG 원본 — 추후 피그마 수정본으로 교체 예정) */}
       <ThemedImg day={titleDay} night={titleNight} isNight={night} x={-1.66} y={33.19} w={1439.198} h={72.576} />
 
       {/* 클랩 스틱 (아래 고정 + 위 회전) */}
