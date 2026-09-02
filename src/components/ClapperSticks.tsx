@@ -52,10 +52,10 @@ export function ClapperSticks({ open, night, onToggle, onImpact }: Props) {
         transformOrigin: HINGE_ORIGIN,
       }}
       onClick={onToggle}
-      title={open ? '클릭: 클랩!' : '클릭: 슬레이트 열기'}
+      title={open ? 'Click: clap!' : 'Click: open the sticks'}
     >
-      <img className="fill themed" src={sticksTopDay} alt="" draggable={false} style={{ opacity: night ? 0 : 1 }} />
-      <img className="fill themed" src={sticksTopNight} alt="" draggable={false} style={{ opacity: night ? 1 : 0 }} />
+      <img className="fill themed" src={sticksTopDay} alt="clapper stick (top)" draggable={false} style={{ opacity: night ? 0 : 1 }} />
+      <img className="fill themed" src={sticksTopNight} alt="clapper stick (top)" draggable={false} style={{ opacity: night ? 1 : 0 }} />
     </div>
   );
 }

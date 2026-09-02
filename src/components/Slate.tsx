@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { CSSProperties, Dispatch, MouseEvent, MouseEventHandler } from 'react';
 import type { SlateAction, SlateFields, SlateState } from '../state/slateState';
 import type { Tc } from '../lib/timecode';
-import { FPS_LIST } from '../lib/timecode';
+import { FPS_MODES } from '../lib/timecode';
 import { ClapperSticks } from './ClapperSticks';
 import { TimecodeDisplay } from './TimecodeDisplay';
 import { EditableField } from './EditableField';
@@ -55,19 +55,19 @@ const LINES: Array<{ x: number; y: number; w: number; h: number }> = [
   { x: 899.08, y: 896.35, w: 145.502, h: 4 }, // L08
 ];
 
-const LABELS: Array<{ src: string; x: number; y: number; w: number; h: number }> = [
-  { src: labelRoll, x: 264.76, y: 330.43, w: 10.968, h: 70.224 },
-  { src: labelScene, x: 507.9, y: 330.43, w: 10.968, h: 88.224 },
-  { src: labelTake, x: 950.2, y: 330.43, w: 12.451, h: 70.224 },
-  { src: labelFps, x: 282.82, y: 455.24, w: 35.953, h: 16.224 },
-  { src: labelCamH, x: 1116.51, y: 456.24, w: 39.72, h: 16.224 },
-  { src: labelProd, x: 264.76, y: 605.43, w: 10.968, h: 70.224 },
-  { src: labelDir, x: 264.81, y: 706.95, w: 10.904, h: 52.224 },
-  { src: labelCamV, x: 263.87, y: 808.46, w: 12.72, h: 52.224 },
-  { src: labelShowNo, x: 868.67, y: 687.67, w: 31.681, h: 9.763 },
-  { src: labelDate, x: 868.8, y: 889.8, w: 24.336, h: 9.555 },
-  { src: labelTcSlate, x: 306.09, y: 896.29, w: 24.736, h: 4.128 },
-  { src: labelCopyright, x: 1050.04, y: 896.29, w: 61.514, h: 4.128 },
+const LABELS: Array<{ src: string; alt: string; x: number; y: number; w: number; h: number }> = [
+  { src: labelRoll, alt: 'ROLL', x: 264.76, y: 330.43, w: 10.968, h: 70.224 },
+  { src: labelScene, alt: 'SCENE', x: 507.9, y: 330.43, w: 10.968, h: 88.224 },
+  { src: labelTake, alt: 'TAKE', x: 950.2, y: 330.43, w: 12.451, h: 70.224 },
+  { src: labelFps, alt: 'FPS', x: 282.82, y: 455.24, w: 35.953, h: 16.224 },
+  { src: labelCamH, alt: 'CAM', x: 1116.51, y: 456.24, w: 39.72, h: 16.224 },
+  { src: labelProd, alt: 'PROD', x: 264.76, y: 605.43, w: 10.968, h: 70.224 },
+  { src: labelDir, alt: 'DIR', x: 264.81, y: 706.95, w: 10.904, h: 52.224 },
+  { src: labelCamV, alt: 'CAM', x: 263.87, y: 808.46, w: 12.72, h: 52.224 },
+  { src: labelShowNo, alt: 'SHOW#', x: 868.67, y: 687.67, w: 31.681, h: 9.763 },
+  { src: labelDate, alt: 'DATE', x: 868.8, y: 889.8, w: 24.336, h: 9.555 },
+  { src: labelTcSlate, alt: 'TC SLATE', x: 306.09, y: 896.29, w: 24.736, h: 4.128 },
+  { src: labelCopyright, alt: '© 2026 FRAMEWORKS', x: 1050.04, y: 896.29, w: 61.514, h: 4.128 },
 ];
 
 // 필기 영역 배치 (값 입력란)
@@ -94,6 +94,7 @@ interface ThemedImgProps {
   day: string;
   night: string;
   isNight: boolean;
+  alt: string;
   x: number;
   y: number;
   w: number;
@@ -103,7 +104,7 @@ interface ThemedImgProps {
   style?: CSSProperties;
 }
 
-function ThemedImg({ day, night, isNight, x, y, w, h, onClick, title, style }: ThemedImgProps) {
+function ThemedImg({ day, night, isNight, alt, x, y, w, h, onClick, title, style }: ThemedImgProps) {
   return (
     <div
       className={onClick ? 'abs clickable' : 'abs'}
@@ -118,8 +119,8 @@ function ThemedImg({ day, night, isNight, x, y, w, h, onClick, title, style }: T
       onClick={onClick}
       title={title}
     >
-      <img className="fill themed" src={day} alt="" draggable={false} style={{ opacity: isNight ? 0 : 1 }} />
-      <img className="fill themed" src={night} alt="" draggable={false} style={{ opacity: isNight ? 1 : 0 }} />
+      <img className="fill themed" src={day} alt={alt} draggable={false} style={{ opacity: isNight ? 0 : 1 }} />
+      <img className="fill themed" src={night} alt={alt} draggable={false} style={{ opacity: isNight ? 1 : 0 }} />
     </div>
   );
 }
@@ -134,7 +135,7 @@ interface Props {
 
 export function Slate({ state, dispatch, tc, onImpact, onOpenTcSetter }: Props) {
   const { night, power, backlight, slateOpen, fields } = state;
-  const fps = FPS_LIST[state.fpsIndex];
+  const fpsMode = FPS_MODES[state.fpsIndex];
 
   const onSticksClick = (e: MouseEvent) => {
     e.stopPropagation();
@@ -171,32 +172,33 @@ export function Slate({ state, dispatch, tc, onImpact, onOpenTcSetter }: Props) 
   return (
     <>
       {/* 타이틀 (피그마 SVG 원본 — 추후 피그마 수정본으로 교체 예정) */}
-      <ThemedImg day={titleDay} night={titleNight} isNight={night} x={-1.66} y={33.19} w={1439.198} h={72.576} />
+      <ThemedImg day={titleDay} night={titleNight} isNight={night} alt="TIMECODE GENERATOR SLATE" x={-1.66} y={33.19} w={1439.198} h={72.576} />
 
       {/* 클랩 스틱 (아래 고정 + 위 회전) */}
       <ThemedImg
         day={sticksBottomDay}
         night={sticksBottomNight}
         isNight={night}
+        alt="clapper stick (bottom)"
         x={248.73}
         y={221.41}
         w={942.531}
         h={89.652}
         onClick={onSticksClick}
-        title={slateOpen ? '클릭: 클랩!' : '클릭: 슬레이트 열기'}
+        title={slateOpen ? 'Click: clap!' : 'Click: open the sticks'}
       />
       <ClapperSticks open={slateOpen} night={night} onToggle={onSticksClick} onImpact={onImpact} />
-      <ThemedImg day={bracketDay} night={bracketNight} isNight={night} x={266.25} y={137.55} w={177.651} h={167.712} onClick={onSticksClick} />
-      <ThemedImg day={boltsDay} night={boltsNight} isNight={night} x={277.23} y={146.32} w={153.268} h={149.599} onClick={onSticksClick} />
+      <ThemedImg day={bracketDay} night={bracketNight} isNight={night} alt="hinge bracket" x={266.25} y={137.55} w={177.651} h={167.712} onClick={onSticksClick} />
+      <ThemedImg day={boltsDay} night={boltsNight} isNight={night} alt="hinge bolts" x={277.23} y={146.32} w={153.268} h={149.599} onClick={onSticksClick} />
 
       {/* 보드 (클릭 = 백라이트 토글) */}
-      <ThemedImg day={basePlateDay} night={basePlateNight} isNight={night} x={248.73} y={311.06} w={942.531} h={597.282} onClick={onBoardClick} title="클릭: 백라이트" />
-      <ThemedImg day={acrylicDay} night={acrylicNight} isNight={night} x={253.45} y={313.05} w={933.104} h={591.308} onClick={onBoardClick} title="클릭: 백라이트" />
+      <ThemedImg day={basePlateDay} night={basePlateNight} isNight={night} alt="slate base plate" x={248.73} y={311.06} w={942.531} h={597.282} onClick={onBoardClick} title="Click: backlight" />
+      <ThemedImg day={acrylicDay} night={acrylicNight} isNight={night} alt="acrylic board" x={253.45} y={313.05} w={933.104} h={591.308} onClick={onBoardClick} title="Click: backlight" />
       <div
         className="abs backlight clickable"
         style={{ left: 257.15, top: 317.27, width: 925.696, height: 378.052, background: backlightColor }}
         onClick={onBoardClick}
-        title="클릭: 백라이트"
+        title="Click: backlight"
       />
 
       {/* 구분선 */}
@@ -206,20 +208,20 @@ export function Slate({ state, dispatch, tc, onImpact, onOpenTcSetter }: Props) 
 
       {/* 라벨 (피그마 벡터 그대로) */}
       {LABELS.map((l, i) => (
-        <img key={i} className="abs" src={l.src} alt="" draggable={false} style={{ left: l.x, top: l.y, width: l.w, height: l.h, pointerEvents: 'none' }} />
+        <img key={i} className="abs" src={l.src} alt={l.alt} draggable={false} style={{ left: l.x, top: l.y, width: l.w, height: l.h, pointerEvents: 'none' }} />
       ))}
 
-      {/* FPS 값 (클릭 시 순환) */}
+      {/* FPS 값 (클릭 시 순환, 29.97 DF 포함) */}
       <div
         className="abs fps-value clickable"
-        style={{ left: 254, top: 478, width: 92, height: 34 }}
+        style={{ left: 254, top: 478, width: 92, height: 34, fontSize: fpsMode.label.length > 6 ? 19 : 24 }}
         onClick={(e) => {
           e.stopPropagation();
           dispatch({ type: 'cycleFps' });
         }}
-        title="클릭: FPS 변경"
+        title="Click: change FPS"
       >
-        {fps}
+        {fpsMode.label}
       </div>
 
       {/* 필기 영역 */}
@@ -241,7 +243,7 @@ export function Slate({ state, dispatch, tc, onImpact, onOpenTcSetter }: Props) 
       <TimecodeDisplay tc={tc} power={power} onClick={onBezelClick} onDoubleClick={onBezelDoubleClick} />
 
       {/* 하단 이메일 */}
-      <ThemedImg day={emailDay} night={emailNight} isNight={night} x={669.47} y={987.96} w={101.3} h={9.44} />
+      <ThemedImg day={emailDay} night={emailNight} isNight={night} alt="producer@frwks.studio" x={669.47} y={987.96} w={101.3} h={9.44} />
     </>
   );
 }

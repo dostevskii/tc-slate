@@ -1,4 +1,4 @@
-import { DAY_MS, FPS_LIST, msOfDayNow } from '../lib/timecode';
+import { DAY_MS, FPS_MODES, msOfDayNow } from '../lib/timecode';
 
 export interface SlateFields {
   roll: string;
@@ -45,11 +45,12 @@ export function todayString(): string {
 }
 
 export function initialSlateState(): SlateState {
+  const hour = new Date().getHours();
   return {
     power: false,
     slateOpen: false,
     backlight: false,
-    night: false,
+    night: hour < 7 || hour >= 19, // 로드 시각 기준 자동 테마 (07~19시 = 주간)
     fpsIndex: 1, // 24fps
     offsetMs: 0,
     frozenMs: null,
@@ -84,7 +85,7 @@ export function slateReducer(state: SlateState, action: SlateAction): SlateState
       // 스틱이 부딪힌 순간의 표시값으로 정지
       return { ...state, frozenMs: (msOfDayNow() + state.offsetMs) % DAY_MS };
     case 'cycleFps':
-      return { ...state, fpsIndex: (state.fpsIndex + 1) % FPS_LIST.length };
+      return { ...state, fpsIndex: (state.fpsIndex + 1) % FPS_MODES.length };
     case 'setField':
       return {
         ...state,

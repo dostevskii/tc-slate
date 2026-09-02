@@ -45,7 +45,8 @@ rendered as inline SVG with per-segment control.
   internal clock keeps running; reopen the sticks and it catches up, exactly like a real slate
 - **Clap sound** — synthesized live with the Web Audio API (noise burst + wood knock), no
   audio files
-- **FPS selection** — 23.976 / 24 / 25 / 29.97 / 30, frame counter range follows the rate
+- **FPS selection** — 23.976 / 24 / 25 / 29.97 / 29.97 DF / 30, frame counter range follows
+  the rate; the DF mode counts true SMPTE drop-frame
 - **Writable board** — ROLL, SCENE, TAKE, CAM, PROD, DIR, SHOW#, DATE in marker handwriting;
   DATE auto-fills with today
 - **Day / night themes + backlight** — full art swap between daylight and night looks, with a
@@ -73,8 +74,10 @@ There is no control panel — the slate itself is the interface (tooltips appear
   `(now + offset) mod 24h`
 - A clap freezes only the display — the generator keeps counting underneath, so reopening the
   sticks shows the true current value (real sync-slate behavior)
-- Frame counting is **non-drop** at all rates (29.97/23.976 included) — intentional
-  simplification for v1
+- **Drop-frame** is available as the "29.97 DF" mode (SMPTE: frames 00/01 skipped at each
+  minute except every 10th); all other rates count non-drop
+- The theme starts as day or night based on your local clock (07:00–19:00 = day) — click the
+  background any time to switch
 
 ## Tech stack
 
@@ -149,7 +152,8 @@ TC SLATE는 촬영 현장의 타임코드 슬레이트(스마트 슬레이트)�
 - **클랩 = 프리즈** — 클랩 순간의 프레임에서 표시만 정지 (내부 시계는 계속), 스틱을 다시
   열면 실제 현재 값으로 복귀 — 실제 슬레이트와 동일한 동작
 - **클랩 사운드** — Web Audio API 실시간 합성 (오디오 파일 없음)
-- **FPS 선택** — 23.976 / 24 / 25 / 29.97 / 30, 프레임 카운터 범위 연동
+- **FPS 선택** — 23.976 / 24 / 25 / 29.97 / 29.97 DF / 30, 프레임 카운터 범위 연동,
+  DF 모드는 SMPTE 드롭프레임 규격 카운트
 - **필기 보드** — ROLL, SCENE, TAKE, CAM, PROD, DIR, SHOW#, DATE 마커 손글씨 입력,
   DATE는 오늘 날짜 자동 입력
 - **주간/야간 테마 + 백라이트** — 전체 아트 스왑과 하늘색 백라이트 발광
@@ -175,7 +179,10 @@ TC SLATE는 촬영 현장의 타임코드 슬레이트(스마트 슬레이트)�
 - 소스는 **현재 시각**(로컬 시계) + 사용자 오프셋. 표시 = `(현재 시각 + 오프셋) mod 24h`
 - 클랩은 표시만 정지 — 내부 제너레이터는 계속 카운트하므로, 스틱을 다시 열면 실제 현재
   값을 표시 (실제 싱크 슬레이트 동작)
-- 모든 레이트에서 **논드롭** 카운트 (29.97/23.976 포함) — 1차 버전의 의도적 단순화
+- **드롭프레임**은 "29.97 DF" 모드로 제공 (SMPTE 규격 — 매 분 00·01 프레임 드롭, 10분
+  단위 제외), 그 외 레이트는 논드롭
+- 로드 시 로컬 시각 기준으로 주간/야간 테마 자동 선택 (07~19시 = 주간), 배경 클릭으로
+  언제든 전환
 
 ## 실행 / 배포
 

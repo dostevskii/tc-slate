@@ -29,13 +29,14 @@ export function TimecodeDisplay({ tc, power, onClick, onDoubleClick }: Props) {
       style={{ left: BEZEL.x, top: BEZEL.y, width: BEZEL.w, height: BEZEL.h }}
       onClick={onClick}
       onDoubleClick={onDoubleClick}
-      title="클릭: 전원 / 더블클릭: 시작 타임코드 설정"
+      title="Click: power / Double-click: set start timecode"
     >
       {digits.map((d, i) => (
         <SevenSegDigit
           key={i}
           value={d}
           lit={power}
+          dotLit={i % 2 === 1}
           x={DIGIT_X[i] - BEZEL.x}
           y={DIGIT_Y - BEZEL.y}
           w={DIGIT_W}

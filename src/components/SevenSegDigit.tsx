@@ -32,13 +32,15 @@ interface Props {
   value: number;
   /** false면 전원 꺼짐 (모든 세그먼트 고스트) */
   lit: boolean;
+  /** 도트 점등 여부 — 그룹 구분용 도트만 켜고 중간점은 소등 고정 (H H. M M. S S. F F.) */
+  dotLit: boolean;
   x: number;
   y: number;
   w: number;
   h: number;
 }
 
-export function SevenSegDigit({ value, lit, x, y, w, h }: Props) {
+export function SevenSegDigit({ value, lit, dotLit, x, y, w, h }: Props) {
   const active = lit ? DIGIT_SEGMENTS[value] : '';
   return (
     <svg
@@ -51,7 +53,7 @@ export function SevenSegDigit({ value, lit, x, y, w, h }: Props) {
         cx="64.3269"
         cy="92.5333"
         r="4.86655"
-        fill={lit ? COLOR_ON : COLOR_OFF}
+        fill={lit && dotLit ? COLOR_ON : COLOR_OFF}
       />
       {(Object.keys(SEGMENT_PATHS) as SegName[]).map((name) => (
         <path

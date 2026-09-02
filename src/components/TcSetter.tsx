@@ -45,9 +45,9 @@ export function TcSetter({ fps, onApply, onReset, onClose }: Props) {
           if (e.key === 'Escape') onClose();
         }}
       />
-      <button type="button" onClick={submit}>적용</button>
-      <button type="button" onClick={onReset}>현재 시각</button>
-      <button type="button" onClick={onClose}>취소</button>
+      <button type="button" onClick={submit}>APPLY</button>
+      <button type="button" onClick={onReset}>TIME OF DAY</button>
+      <button type="button" onClick={onClose}>CANCEL</button>
     </div>
   );
 }

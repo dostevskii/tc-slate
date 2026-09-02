@@ -30,6 +30,12 @@ body {
   background: #202020;
 }
 
+/* 전체화면에서 일정 시간 마우스 정지 시 커서 숨김 */
+.cursor-hidden,
+.cursor-hidden * {
+  cursor: none !important;
+}
+
 /* 피그마 원본 좌표계(1440x1024) 캔버스 */
 .canvas {
   position: relative;
