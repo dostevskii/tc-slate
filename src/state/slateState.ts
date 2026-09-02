@@ -28,6 +28,7 @@ export interface SlateState {
 export type SlateAction =
   | { type: 'togglePower' }
   | { type: 'toggleNight' }
+  | { type: 'setNight'; night: boolean }
   | { type: 'toggleBacklight' }
   | { type: 'openSticks' }
   | { type: 'closeSticks' }
@@ -50,7 +51,7 @@ export function initialSlateState(): SlateState {
     power: false,
     slateOpen: false,
     backlight: false,
-    night: hour < 7 || hour >= 19, // 로드 시각 기준 자동 테마 (07~19시 = 주간)
+    night: hour < 7 || hour >= 19, // 즉시 표시용 근사값 — IP 위치 기반 일몰 경계로 곧 갱신됨 (App 참고)
     fpsIndex: 1, // 24fps
     offsetMs: 0,
     frozenMs: null,
@@ -74,6 +75,8 @@ export function slateReducer(state: SlateState, action: SlateAction): SlateState
       return { ...state, power: !state.power };
     case 'toggleNight':
       return { ...state, night: !state.night };
+    case 'setNight':
+      return { ...state, night: action.night };
     case 'toggleBacklight':
       // 백라이트는 전원이 켜져 있을 때만 동작 (디자인상 Power Off 조합에 Backlight On 없음)
       return state.power ? { ...state, backlight: !state.backlight } : state;

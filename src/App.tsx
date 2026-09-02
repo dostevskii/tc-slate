@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useReducer, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { Slate } from './components/Slate';
 import { TcSetter } from './components/TcSetter';
 import { initialSlateState, slateReducer } from './state/slateState';
 import { DAY_MS, FPS_MODES, computeTc, msOfDayNow, tcToMsOfDay } from './lib/timecode';
 import { playClap } from './lib/clapSound';
+import { fetchSunSchedule } from './lib/autoTheme';
 
 const CANVAS_W = 1440;
 const CANVAS_H = 1024;
@@ -47,6 +48,30 @@ export default function App() {
     dispatch({ type: 'clapImpact' });
   }, []);
 
+  // IP 위치 기반 자동 테마: 접속 위치의 일출·일몰 시각을 경계로 주간/야간 결정.
+  // 사용자가 배경 클릭으로 직접 전환한 뒤에는 자동 로직이 개입하지 않는다.
+  const themeTouched = useRef(false);
+  useEffect(() => {
+    let cancelled = false;
+    let timer: number | null = null;
+    void fetchSunSchedule().then((sun) => {
+      if (cancelled || !sun) return; // 위치/일몰 조회 실패 시 시각 기반 초기값 유지
+      const apply = () => {
+        if (themeTouched.current) return;
+        dispatch({ type: 'setNight', night: sun.isNightAt(Date.now()) });
+        const next = sun.nextBoundaryAfter(Date.now());
+        if (next !== null) {
+          timer = window.setTimeout(apply, next - Date.now() + 1000);
+        }
+      };
+      apply();
+    });
+    return () => {
+      cancelled = true;
+      if (timer !== null) clearTimeout(timer);
+    };
+  }, []);
+
   // 전체화면(F11)에서 3초간 마우스 움직임이 없으면 커서 숨김
   const [hideCursor, setHideCursor] = useState(false);
   useEffect(() => {
@@ -73,7 +98,10 @@ export default function App() {
     <div
       className={hideCursor ? 'stage cursor-hidden' : 'stage'}
       data-night={state.night}
-      onClick={() => dispatch({ type: 'toggleNight' })}
+      onClick={() => {
+        themeTouched.current = true;
+        dispatch({ type: 'toggleNight' });
+      }}
       title="Click background: day / night"
     >
       <div className="canvas" style={{ transform: `scale(${scale})` }}>
