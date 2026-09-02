@@ -72,15 +72,22 @@ export default function App() {
     };
   }, []);
 
-  // 전체화면(F11)에서 3초간 마우스 움직임이 없으면 커서 숨김
+  // 전체화면(F11)에서 3초간 마우스 움직임이 없으면 커서 숨김.
+  // 툴팁은 네이티브 title 대신 자체 렌더링(data-tip) — 커서가 숨을 때 함께 사라진다.
   const [hideCursor, setHideCursor] = useState(false);
+  const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(null);
   useEffect(() => {
     let timer: number | null = null;
     const isFullscreen = () =>
       window.matchMedia('(display-mode: fullscreen)').matches ||
       document.fullscreenElement !== null;
-    const onActivity = () => {
+    const onActivity = (e?: MouseEvent) => {
       setHideCursor(false);
+      if (e) {
+        const target = (e.target as Element | null)?.closest?.('[data-tip]');
+        const text = target?.getAttribute('data-tip');
+        setTip(text ? { text, x: e.clientX, y: e.clientY } : null);
+      }
       if (timer !== null) clearTimeout(timer);
       timer = window.setTimeout(() => {
         if (isFullscreen()) setHideCursor(true);
@@ -102,7 +109,7 @@ export default function App() {
         themeTouched.current = true;
         dispatch({ type: 'toggleNight' });
       }}
-      title="Click background: day / night"
+      data-tip="Click background: day / night"
     >
       <div className="canvas" style={{ transform: `scale(${scale})` }}>
         <Slate
@@ -130,6 +137,12 @@ export default function App() {
           />
         )}
       </div>
+      {/* 자체 렌더링 툴팁 — scale 변환 밖(stage 직속)에 두어 뷰포트 좌표 유지 */}
+      {tip && !hideCursor && (
+        <div key={tip.text} className="tooltip" style={{ left: tip.x + 14, top: tip.y + 20 }}>
+          {tip.text}
+        </div>
+      )}
     </div>
   );
 }

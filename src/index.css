@@ -36,6 +36,31 @@ body {
   cursor: none !important;
 }
 
+/* 자체 렌더링 툴팁 (네이티브 title 대체 — 커서 숨김과 함께 사라지도록) */
+.tooltip {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  background: rgba(18, 18, 18, 0.92);
+  color: #eee;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 4px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  animation: tooltip-in 0.15s ease 0.6s both;
+}
+
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* 피그마 원본 좌표계(1440x1024) 캔버스 */
 .canvas {
   position: relative;

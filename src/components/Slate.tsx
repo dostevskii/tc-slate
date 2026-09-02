@@ -100,11 +100,11 @@ interface ThemedImgProps {
   w: number;
   h: number;
   onClick?: MouseEventHandler;
-  title?: string;
+  tip?: string;
   style?: CSSProperties;
 }
 
-function ThemedImg({ day, night, isNight, alt, x, y, w, h, onClick, title, style }: ThemedImgProps) {
+function ThemedImg({ day, night, isNight, alt, x, y, w, h, onClick, tip, style }: ThemedImgProps) {
   return (
     <div
       className={onClick ? 'abs clickable' : 'abs'}
@@ -117,7 +117,7 @@ function ThemedImg({ day, night, isNight, alt, x, y, w, h, onClick, title, style
         ...style,
       }}
       onClick={onClick}
-      title={title}
+      data-tip={tip}
     >
       <img className="fill themed" src={day} alt={alt} draggable={false} style={{ opacity: isNight ? 0 : 1 }} />
       <img className="fill themed" src={night} alt={alt} draggable={false} style={{ opacity: isNight ? 1 : 0 }} />
@@ -185,20 +185,20 @@ export function Slate({ state, dispatch, tc, onImpact, onOpenTcSetter }: Props) 
         w={942.531}
         h={89.652}
         onClick={onSticksClick}
-        title={slateOpen ? 'Click: clap!' : 'Click: open the sticks'}
+        tip={slateOpen ? 'Click: clap!' : 'Click: open the sticks'}
       />
       <ClapperSticks open={slateOpen} night={night} onToggle={onSticksClick} onImpact={onImpact} />
-      <ThemedImg day={bracketDay} night={bracketNight} isNight={night} alt="hinge bracket" x={266.25} y={137.55} w={177.651} h={167.712} onClick={onSticksClick} />
-      <ThemedImg day={boltsDay} night={boltsNight} isNight={night} alt="hinge bolts" x={277.23} y={146.32} w={153.268} h={149.599} onClick={onSticksClick} />
+      <ThemedImg day={bracketDay} night={bracketNight} isNight={night} alt="hinge bracket" x={266.25} y={137.55} w={177.651} h={167.712} onClick={onSticksClick} tip={slateOpen ? 'Click: clap!' : 'Click: open the sticks'} />
+      <ThemedImg day={boltsDay} night={boltsNight} isNight={night} alt="hinge bolts" x={277.23} y={146.32} w={153.268} h={149.599} onClick={onSticksClick} tip={slateOpen ? 'Click: clap!' : 'Click: open the sticks'} />
 
       {/* 보드 (클릭 = 백라이트 토글) */}
-      <ThemedImg day={basePlateDay} night={basePlateNight} isNight={night} alt="slate base plate" x={248.73} y={311.06} w={942.531} h={597.282} onClick={onBoardClick} title="Click: backlight" />
-      <ThemedImg day={acrylicDay} night={acrylicNight} isNight={night} alt="acrylic board" x={253.45} y={313.05} w={933.104} h={591.308} onClick={onBoardClick} title="Click: backlight" />
+      <ThemedImg day={basePlateDay} night={basePlateNight} isNight={night} alt="slate base plate" x={248.73} y={311.06} w={942.531} h={597.282} onClick={onBoardClick} tip="Click: backlight" />
+      <ThemedImg day={acrylicDay} night={acrylicNight} isNight={night} alt="acrylic board" x={253.45} y={313.05} w={933.104} h={591.308} onClick={onBoardClick} tip="Click: backlight" />
       <div
         className="abs backlight clickable"
         style={{ left: 257.15, top: 317.27, width: 925.696, height: 378.052, background: backlightColor }}
         onClick={onBoardClick}
-        title="Click: backlight"
+        data-tip="Click: backlight"
       />
 
       {/* 구분선 */}
@@ -219,7 +219,7 @@ export function Slate({ state, dispatch, tc, onImpact, onOpenTcSetter }: Props) 
           e.stopPropagation();
           dispatch({ type: 'cycleFps' });
         }}
-        title="Click: change FPS"
+        data-tip="Click: change FPS"
       >
         {fpsMode.label}
       </div>
