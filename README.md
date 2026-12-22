@@ -20,7 +20,7 @@ a clap that freezes the moment, and a board you write on with a marker.
 TC SLATE recreates a production timecode slate (smart slate) as a single-page web app.
 Power it on and the LED display immediately runs on time-of-day, just like a real sync slate.
 Open the sticks, call the shot, and clap — the display freezes on the exact frame of impact,
-with a synthesized clap sound. Every writable area of the board is editable in marker-style
+with a real slate clap sound. Every writable area of the board is editable in marker-style
 handwriting, and the whole slate switches between daylight and night looks with a glowing
 backlight.
 
@@ -43,8 +43,8 @@ rendered as inline SVG with per-segment control.
   running from it, or reset back to time-of-day
 - **Clap = freeze** — clapping the sticks freezes the *display* on the impact frame while the
   internal clock keeps running; reopen the sticks and it catches up, exactly like a real slate
-- **Clap sound** — synthesized live with the Web Audio API (noise burst + wood knock), no
-  audio files
+- **Clap sound** — a recording of a real slate, played through the Web Audio API in sync with
+  the impact
 - **FPS selection** — 23.976 / 24 / 25 / 29.97 / 29.97 DF / 30, frame counter range follows
   the rate; the DF mode counts true SMPTE drop-frame
 - **Writable board** — ROLL, SCENE, TAKE, CAM, PROD, DIR, SHOW#, DATE in marker handwriting;
@@ -121,7 +121,7 @@ is why real crews re-jam their slates periodically.
 
 - [React 19](https://react.dev) + TypeScript + [Vite](https://vite.dev)
 - [anime.js 4](https://animejs.com) — stick rotation/clap animation
-- Web Audio API — clap sound synthesis
+- Web Audio API — clap sound playback
 - Original SVG assets exported from Figma (`src/assets/{day,night,common,digits}`)
 - Fonts: Permanent Marker + Nanum Pen Script (Google Fonts) for the handwriting areas
 
@@ -132,7 +132,7 @@ src/
 ├── App.tsx                  # Single state owner (useReducer), RAF loop, viewport scaling
 ├── state/slateState.ts      # State types + reducer (single source of truth)
 ├── lib/timecode.ts          # Timecode math (time-of-day + offset, per-FPS frames)
-├── lib/clapSound.ts         # Web Audio clap synthesis
+├── lib/clapSound.ts         # Clap sound playback (real slate recording)
 ├── components/
 │   ├── Slate.tsx            # Slate assembly + click zones
 │   ├── ClapperSticks.tsx    # Stick rotation animation (anime.js)
@@ -176,7 +176,7 @@ npx wrangler pages deploy dist --project-name=tc-slate --branch=main
 TC SLATE는 촬영 현장의 타임코드 슬레이트(스마트 슬레이트)를 브라우저에서 그대로 재현한
 단일 페이지 웹앱입니다. 전원을 켜면 실제 싱크 슬레이트처럼 LED 디스플레이에 현재 시각
 기반 타임코드가 즉시 흐릅니다. 스틱을 열고, 콜을 외치고, 클랩 — 부딪히는 순간의 프레임에서
-표시가 정지하고 합성 클랩 사운드가 재생됩니다. 보드의 모든 필기 영역은 마커 손글씨로 직접
+표시가 정지하고 실제 슬레이트를 녹음한 클랩 사운드가 재생됩니다. 보드의 모든 필기 영역은 마커 손글씨로 직접
 입력할 수 있고, 슬레이트 전체가 주간/야간 룩과 백라이트 발광으로 전환됩니다.
 
 비주얼은 피그마 디자인(주야간 × 전원 × 스틱 × 백라이트 조합 8개 상태 프레임)을 1:1로
@@ -189,7 +189,7 @@ TC SLATE는 촬영 현장의 타임코드 슬레이트(스마트 슬레이트)�
 - **시작 타임코드 설정** — LED 더블클릭으로 원하는 값 설정, 그 값부터 이어서 흐름 / 현재 시각 리셋
 - **클랩 = 프리즈** — 클랩 순간의 프레임에서 표시만 정지 (내부 시계는 계속), 스틱을 다시
   열면 실제 현재 값으로 복귀 — 실제 슬레이트와 동일한 동작
-- **클랩 사운드** — Web Audio API 실시간 합성 (오디오 파일 없음)
+- **클랩 사운드** — 실제 슬레이트 녹음을 Web Audio API로 충돌 순간에 맞춰 재생
 - **FPS 선택** — 23.976 / 24 / 25 / 29.97 / 29.97 DF / 30, 프레임 카운터 범위 연동,
   DF 모드는 SMPTE 드롭프레임 규격 카운트
 - **필기 보드** — ROLL, SCENE, TAKE, CAM, PROD, DIR, SHOW#, DATE 마커 손글씨 입력,
