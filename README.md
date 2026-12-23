@@ -167,6 +167,21 @@ npx wrangler pages deploy dist --project-name=tc-slate --branch=main
    like a real camera department
 3. **Marker tool** — pull out a board marker with a keyboard shortcut and write by hand
 
+## License
+
+© 2026 황보정 / FRAMEWORKS
+
+- **Code** — [GNU General Public License v3.0 only](LICENSE): the source code in `src/` and `functions/`, `index.html`, and the build configuration
+- **Everything else** — not licensed, all rights reserved: the SVG artwork and
+  the clap recording in `src/assets/`, the icons in `public/`, the screenshots, the documents, and the TC SLATE and FRAMEWORKS
+  names. The GPL does not cover these. To publish a modified version, replace them or ask for
+  permission first: producer@frwks.studio
+- **Third-party parts** keep their own licenses: React and anime.js (MIT), and the
+  Permanent Marker (Apache 2.0) and Nanum Pen Script (OFL 1.1) fonts, loaded from Google Fonts
+
+Weather data (sunrise and sunset) by [Open-Meteo.com](https://open-meteo.com/),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its free service is for non-commercial use.
+
 ---
 
 # 한국어
@@ -273,10 +288,26 @@ npx wrangler pages deploy dist --project-name=tc-slate --branch=main
 2. **씬넘버 스티커/패치** — 실제 촬영부처럼 스티커를 미리 만들어 보드에 부착
 3. **보드마커 도구** — 단축키로 마커를 꺼내 수기로 필기
 
+## 라이선스
+
+© 2026 황보정 / FRAMEWORKS
+
+- **코드** — [GNU General Public License v3.0](LICENSE)(이 버전만): `src/`와 `functions/`의 소스 코드, `index.html`, 빌드 설정
+- **그 밖의 모든 것** — 라이선스 없음, 모든 권리 보유: `src/assets/`의 SVG 그림과 클랩
+  녹음, `public/`의 아이콘, 스크린샷, 문서, TC SLATE와 FRAMEWORKS 이름. GPL이
+  적용되지 않습니다. 고친 버전을 배포하려면 이것들을 다른 것으로 바꾸거나 먼저 허락을 받아야 합니다:
+  producer@frwks.studio
+- **다른 곳에서 가져온 것**은 각자의 라이선스를 따릅니다: React와 anime.js(MIT), Google
+  Fonts에서 불러오는 Permanent Marker(Apache 2.0)와 Nanum Pen Script(OFL 1.1) 글꼴
+
+일출·일몰 데이터: [Open-Meteo.com](https://open-meteo.com/),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko). 무료 서비스는 비상업적 용도로만 쓸 수
+있습니다.
+
 ---
 
 <div align="center">
 
-© 2026 FRAMEWORKS · producer@frwks.studio · All rights reserved.
+© 2026 황보정 / FRAMEWORKS · producer@frwks.studio · Code: GPL-3.0
 
 </div>
